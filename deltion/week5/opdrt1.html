@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Streaminglijst</title>
+</head>
+<body>
+
+    <h1>Mijn streaminglijst</h1>
+
+    <button onclick="toonEersteEnLaatste()">Eerste en laatste</button>
+    <button onclick="veranderTweede()">Verander tweede titel</button>
+   
+       <p id="resultaat"></p>  
+ 
+    
+
+    <script>
+        // Array met vier films/series
+        let streaminglijst = [
+            "Stranger Things",
+            "The Batman",
+            "Wednesday",
+            "Avatar"
+        ];
+
+    
+        function toonEersteEnLaatste() {
+            document.getElementById("resultaat").innerHTML =
+                "Eerste: " + streaminglijst[0] +
+                "<br>Laatste: " + streaminglijst[3];
+        }
+        function veranderTweede() {
+            streaminglijst[1] = "Spider-Man: No Way Home";
+
+            document.getElementById("resultaat").innerHTML =
+                streaminglijst.join("<br>");
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Webpage</title>
+</head>
+<body>
+
+    <h1>Hello, World!</h1>
+    <p>This is where your visible content goes.</p>
+    <button onclick="plus()">meer punten</button>
+     <button onclick="reken()">zie punten</button>
+     <p id="res"></p>
+<script>
+    let score = [1200 , 800 , 1600] ;
+    let totaal = score[0] + score[1] + score[2] ;
+
+    function plus(){
+         score[1]  += 250 ;
+         let totaal = score[0] + score[1] + score[2];
+         document.getElementById('res').innerHTML =
+    'score ' + score + "<br> totaal " + totaal;
+  
+    }
+    function reken(){
+        let totaal = score[0] + score[1] + score[2];
+        document.getElementById('res').innerHTML =
+    'score ' + score + "<br> totaal " + totaal;
+    
+
+    }
+
+</script>
+</body>
+</html>
