@@ -1,10 +1,10 @@
 <?php
 $render = "Vul een getal in.";
 if (isset($_GET["getal"])) {
-    $pi = pi() ;
-    echo &pi ;
+    $pie = pi() ;
+   // echo $pie ;
     $getal = (float) $_GET["getal"];
-    $render = "Dubbel: " . ($getal * 2);
+    $render = "de omtrek: " . ($getal * $pie);
 }
 ?>
 <!doctype html>
