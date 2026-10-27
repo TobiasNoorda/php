@@ -1,37 +1,50 @@
+
 <?php
- if (isset($_POST['submit'])) {
-    $tafel = $_POST["tafel"] ;
-    echo $tafel ;
+if (isset($_POST['submit'])) {
+    $tafel = $_POST["tafel"];
+    $begin = $_POST["begin"];
+    $eind = $_POST["eind"];
 
-    $begin = $_POST["begin"] ;
+    for ($i = $begin; $i <= $eind; $i++) {
+        $uitkomst = $tafel * $i;
 
-    $eind = $_POST["eind"] ;
- }
-
-
-
+        echo "$tafel x $i = $uitkomst <br>";
+    }
+} 
+else {
+    echo "Voer de velden in.";
+}
 ?>
 
-<html>
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Tafels berekenen</title>
+</head>
+<body>
 
 <form method="POST" action="">
     <label>
-        Tafel getal
-        <input type="number" name="tafel" step="any" required>
-    </label> <br>
-
-    <label>
-        Begin getal
-        <input type="number" name="begin" step="any" required>
-    </label> <br>
-
-    <label>
-        Eind waarde
-        <input type="number" name="eind" step="any" required>
+        Tafelgetal
+        <input type="number" name="tafel" required>
     </label>
+    <br>
+
+    <label>
+        Begingetal
+        <input type="number" name="begin" required>
+    </label>
+    <br>
+
+    <label>
+        Eindwaarde
+        <input type="number" name="eind" required>
+    </label>
+    <br>
 
     <button type="submit" name="submit">Verstuur</button>
 </form>
 
 </body>
-    </html>
+</html>
