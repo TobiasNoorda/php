@@ -1,0 +1,32 @@
+
+    th{
+        border:solid 3px rgb(0, 0, 0);
+        background-color:rgb(83, 77, 77); 
+    }
+    td{
+        border:solid 3px rgb(0, 0, 0);
+        background-color:rgb(191, 191, 232);
+    }
+    table {
+             border:solid 3px blue;
+
+    }
+    .container{
+        background-color: antiquewhite;
+        margin: 40px;
+        padding: 60px;
+        border : 50px;
+        display: flex;
+        flex-wrap: wrap;
+
+    }
+    .container div{
+        background-color: rgb(120, 29, 29);
+        width:200px ;
+        max-width: fit-content;
+        padding: 200px;
+        text-align: center;
+        margin: 10px;
+        border-radius: 100px;
+        /* border: 50px solid red; */
+    }

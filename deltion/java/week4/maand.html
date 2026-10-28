@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mijn berekening</title>
+
+    <style>
+        #flexbox {
+            text-align: center;
+            background-color: green;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="flexbox">
+
+        <h1>Mijn berekening</h1>
+
+        <label for="month">Abonnement:</label>
+
+        <select onchange="berekenTotaal()" id="month">
+            <option value="10">Normaal - €10</option>
+            <option value="20">Goed - €20</option>
+            <option value="30">Premium - €30</option>
+        </select>
+
+        <br><br>
+
+        <label for="maanden">Aantal maanden:</label>
+        <input 
+            type="number" 
+            id="maanden" 
+            min="1" 
+           oninput="berekenTotaal()"
+            placeholder="Aantal maanden"
+        >
+
+        <p id="foutmelding"></p>
+
+        <h2>Totaal: €<span id="totaal">0</span></h2>
+
+    </div>
+
+    <script>
+        function berekenTotaal() {
+            let maandprijs = Number(document.getElementById("month").value);
+            let maanden = Number(document.getElementById("maanden").value);
+
+            if (maanden <= 0) {
+                document.getElementById("foutmelding").textContent =
+                    "Het aantal maanden moet groter dan 0 zijn.";
+
+                document.getElementById("totaal").textContent = "0";
+
+                return;
+            }
+
+            let totaal = maandprijs * maanden;
+
+            document.getElementById("foutmelding").textContent = "";
+            document.getElementById("totaal").textContent = totaal;
+        }
+    </script>
+
+</body>
+</html>

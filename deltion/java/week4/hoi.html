@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sportschoolcalculator</title>
+</head>
+<body>
+    <h1>Sportschoolcalculator</h1>
+    <fieldset>
+        <legend>Kies je pakket</legend>
+        <label>
+            <input type="radio" name="pakket" value="basic" >
+            Basic - €20
+        </label>
+        <label>
+            <input type="radio" name="pakket" value="sport">
+            Sport - €30
+        </label>
+        <label>
+            <input type="radio" name="pakket" value="unlimited">
+            Unlimited - €40
+        </label>
+    </fieldset>
+    <fieldset>
+        <legend>Kies je contract</legend>
+        <label>
+            <input type="radio" name="contract" value="maand" >
+            Per maand - geen korting
+        </label>
+        <label>
+            <input type="radio" name="contract" value="1jaar">
+            1 jaar - 10% korting
+        </label>
+        <label>
+            <input type="radio" name="contract" value="2jaar">
+            2 jaar - 15% korting
+        </label>
+    </fieldset>
+    <fieldset>
+        <legend>Kies je coaching</legend>
+       <label>
+            <input type="radio" name="coaching" value="geen" >
+            Geen - €0
+        </label>
+        <label>
+            <input type="radio" name="coaching" value="online">
+            Online - +€5 per maand
+        </label>
+        <label>
+            <input type="radio" name="coaching" value="personal">
+            Personal - +€20 per maand
+        </label>
+    </fieldset>
+    <fieldset>
+        <legend>Leeftijd</legend>
+        <label for="leeftijd">
+            Leeftijd:
+        </label>
+        <input
+            type="number"
+            id="leeftijd"
+            min="1"
+            onblur="controleerLeeftijd()" >
+        <p id="melding"></p>
+    </fieldset>
+  <button onclick="bereken()">
+        Bereken prijs
+    </button>
+    <div id="resultaat"></div>
+    <script>
+        // Leeftijd controleren met onblur
+        function controleerLeeftijd() {
+            const leeftijd =
+                Number(document.getElementById("leeftijd").value);
+            const melding =
+                document.getElementById("melding");
+            if (leeftijd === 0 || isNaN(leeftijd)) {
+                melding.textContent = "";
+            } else if (leeftijd < 16) {
+                melding.textContent =
+                    "Je bent te jong. Een abonnement is niet toegestaan.";
+            } else if (leeftijd >= 16 && leeftijd <= 17) {
+                melding.textContent =
+                    "Toestemming van een ouder/verzorger is nodig.";
+            } else {
+                melding.textContent =
+                    "Je kunt normaal een abonnement afsluiten.";
+            }
+        }
+        function bereken() {
+            const leeftijd =
+                Number(document.getElementById("leeftijd").value);
+            if (isNaN(leeftijd) || leeftijd === 0) {
+
+                document.getElementById("resultaat").innerHTML =
+                    "<p>Vul eerst je leeftijd in.</p>";
+
+                return;
+            }
+            if (leeftijd < 16) {
+
+                document.getElementById("resultaat").innerHTML =
+                    "<p>Een abonnement is niet toegestaan.</p>";
+
+                return;
+            }
+            // Gekozen pakket ophalen
+            const pakket =
+                document.querySelector(
+                    'input[name="pakket"]:checked'
+                );
+            // Gekozen contract ophalen
+            const contract =
+                document.querySelector(
+                    'input[name="contract"]:checked'
+                );
+            // Gekozen coaching ophalen
+            const coaching =
+                document.querySelector(
+                    'input[name="coaching"]:checked'
+                );
+            let pakketPrijs = 0;
+            let pakketNaam = "";
+            if (pakket.value === "basic") {
+                pakketPrijs = 20;
+                pakketNaam = "Basic";
+            } else if (pakket.value === "sport") {
+
+                pakketPrijs = 30;
+                pakketNaam = "Sport";
+
+            } else if (pakket.value === "unlimited") {
+
+                pakketPrijs = 40;
+                pakketNaam = "Unlimited";
+            }           
+            let korting = 0;
+            let contractNaam = "";
+            if (contract.value === "maand") {
+
+                korting = 0;
+                contractNaam = "Per maand";
+
+            } else if (contract.value === "1jaar") {
+
+                korting = 10;
+                contractNaam = "1 jaar";
+            } else if (contract.value === "2jaar") {
+                korting = 15;
+                contractNaam = "2 jaar";
+            }
+            const prijsNaKorting =
+                pakketPrijs * (1 - korting / 100);
+            // Coaching
+            let coachingPrijs = 0;
+            let coachingNaam = "";
+            if (coaching.value === "geen") {
+                coachingPrijs = 0;
+                coachingNaam = "Geen";
+            } else if (coaching.value === "online") {
+                coachingPrijs = 5;
+                coachingNaam = "Online";
+            } else if (coaching.value === "personal") {
+                coachingPrijs = 20;
+                coachingNaam = "Personal";
+            }
+            const totaal =
+                prijsNaKorting + coachingPrijs;
+
+            // Extra melding voor 16/17 jaar
+            let toestemming = "";
+
+            if (leeftijd >= 16 && leeftijd <= 17) {
+                toestemming =
+                    "<p> Toestemming van een ouder/verzorger is nodig.</p>";
+            }
+            document.getElementById("resultaat").innerHTML = `
+                <div class="bon">
+                    <h2>🏋️ Sportschoolbon</h2>
+                    <p>
+                        Leeftijd:
+                        ${leeftijd} jaar <br>
+                        Pakket:
+                        ${pakketNaam}
+                        - €${pakketPrijs.toFixed(2)} <br>
+                        Contract:
+                        ${contractNaam} <br>
+                        Korting:
+                        ${korting}% <br>
+                        Coaching:
+                        ${coachingNaam}
+                        - €${coachingPrijs.toFixed(2)} <br>
+                        Pakket na korting:
+                        €${prijsNaKorting.toFixed(2)} <br>
+                        Totaal per maand:
+                        €${totaal.toFixed(2)}
+                    ${toestemming}
+                
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
