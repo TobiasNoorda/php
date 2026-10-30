@@ -3,14 +3,12 @@ $names = ['tobias', 'Tiemo', 'lars'];
 $render = '';
 
 
-if(isset($_POST['add'])) {
-    $naaat = $_POST['naam']; 
-    
-}
-if (!empty($naaat))
-    {
-     array_push($names, $naaat);
+if (isset($_POST['add'])) {
+    $naaat = $_POST['naam'];
 
+    if (!empty($naaat)) {
+        array_push($names, $naaat);
+    }
 }
 
 
