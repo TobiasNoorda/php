@@ -1,5 +1,5 @@
 <?php
-$names = ['tobias', 'Tiemo', 'lars'];
+$names = ['tobias', 'Timothy van de hoek', 'lars'];
 $render = '';
 
 

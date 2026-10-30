@@ -1,16 +1,24 @@
 
 <?php
 if (isset($_POST['bereken'])) {
-
+    
     $aantal = $_POST['aantal'];
+   if ($aantal > 10 || $aantal < 1) {
+        echo "Het aantal moet tussen 1 en 10 liggen.";
+    }
+    else {
+        $totaal = 10;
+        $totaal = $totaal - $aantal;
 
-    // Controleer hier of het getal tussen 1 en 10 ligt
+        echo "Je gooit " . $aantal . " knikkers op.";
+        echo " Er blijven " . $totaal . " knikkers over.";
+      // for ($i = 0; $i < 100000000000; $i++) {
+  //  echo "hoi";
+//}
+            
+        }
+    
 
-
-    // Bereken hier hoeveel knikkers overblijven
-
-
-    // Toon hier het resultaat
 
 }
 ?>
