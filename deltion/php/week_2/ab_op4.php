@@ -12,9 +12,6 @@ if (isset($_POST['bereken'])) {
 
         echo "Je gooit " . $aantal . " knikkers op.";
         echo " Er blijven " . $totaal . " knikkers over.";
-      // for ($i = 0; $i < 100000000000; $i++) {
-  //  echo "hoi";
-//}
             
         }
     
