@@ -1,12 +1,12 @@
 <?php
 
-CREATE TABLE test1 (
+CREATE TABLE fruit1 (
     id INT AUTO_INCREMENT PRIMARY KEY,
     naam VARCHAR(50),
     leeftijd INT
 );
 
-SELECT * FROM test1;
+SELECT * FROM fruit1;
 
 ?>
 
