@@ -18,16 +18,10 @@
     </div >
 
     <div id="content">
-        <?php
+<?php
 if (isset($_GET["controller"])) {
     echo $_GET["controller"] ; }
 ?>
     </div>
-
-    <div id= "footer">
-            footer
-    </div>
-
-
 </body>
 </html>

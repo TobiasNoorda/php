@@ -1,14 +1,3 @@
-<?php
-
-CREATE TABLE fruit1 (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    naam VARCHAR(50),
-    leeftijd INT
-);
-
-SELECT * FROM fruit1;
-
-?>
 
 
 <!DOCTYPE html>
