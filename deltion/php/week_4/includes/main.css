@@ -1,5 +1,17 @@
     #main1{
         text-align: center;
         text-decoration: none;
+        display: flex;
+         max-width: 400px;
+
+    
+    
+    
+    }
+    #fruit-item{
+        display: flex;
+        max-width: 400px;
+
         
     }
+      

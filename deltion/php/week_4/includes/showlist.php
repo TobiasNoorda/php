@@ -10,6 +10,7 @@ if (isset($_POST['show'])) {
         echo " name: " . $row['naam'] . "<br>";
         echo " sweetness: " . $row['sweetness'] . "<br>";
         echo " kleur: " . $row['kleur'] . "<br> </div>";
+        echo '----------------------------------------------------';
         
  }
 }

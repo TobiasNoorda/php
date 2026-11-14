@@ -1,7 +1,6 @@
 <?php
 include 'includes/msqlconect.php';
-include 'includes/showlist.php';
-
+include 'includes/msqlverander.php';
 ?>
 
 <!DOCTYPE html>
@@ -22,13 +21,17 @@ include 'includes/showlist.php';
         <br>
         <input type="text" name="kleur" id="text" placeholder="kleur">
         <br>
+        </div>
         <button type="submit" name="submit"> add </button>
     </form>
-
+    
     <form method="POST">
         <button type="submit" name="show">Toon tabel</button>
     </form>
-    </div>
+
 </body>
 
 </html>
+<?php
+include 'includes/showlist.php';
+?>
