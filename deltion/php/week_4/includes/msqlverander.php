@@ -1,29 +1,35 @@
 <?php
-include("msqlconect.php");
- if(isset($_POST['submit'])){
-    $naam = $_POST['naam'];
-    $sweetness = $_POST['sweetness'];
-    $kleur = $_POST['kleur'];
- 
+if (isset($_POST['submit'])) {
+    $naam = trim($_POST['naam'] ?? '');
+    $sweetness = trim($_POST['sweetness'] ?? '');
+    $kleur = trim($_POST['kleur'] ?? '');
 
- 
-$sql = "INSERT INTO `fruit2` (`id`, `naam`, `sweetness`, `kleur`) VALUES (NULL, '$naam', '$sweetness', '$kleur');";
-mysql_query($sql);
- }
+    $stmt = $conn->prepare(
+        "INSERT INTO fruit2 (naam, sweetness, kleur) VALUES (?, ?, ?)"
+    );
+    if (!$stmt) {
+        die("Query preparation failed: " . $conn->error);
+    }
 
+    $stmt->bind_param("sss", $naam, $sweetness, $kleur);
 
+    if (!$stmt->execute()) {
+        die("Insert failed: " . $stmt->error);
+    }
+
+    $stmt->close();
+}
 ?>
-
-
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>database1</title>
 </head>
+
 <body>
-    
 </body>
+
 </html>

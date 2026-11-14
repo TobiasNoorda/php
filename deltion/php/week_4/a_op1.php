@@ -1,6 +1,6 @@
 <?php
-include 'includes/msqlconect.php';
-include 'includes/msqlverander.php';
+require_once __DIR__ . '/includes/msqlconect.php';
+require_once __DIR__ . '/includes/msqlverander.php';
 ?>
 
 <!DOCTYPE html>
@@ -14,23 +14,23 @@ include 'includes/msqlverander.php';
 
 <body>
     <div id="main1">
-    <form method="GET" action="">
-        <input type="text" name="naam" id="text" placeholder="name">
+    <form method="POST" action="">
+        <input type="text" required name="naam" id="text" placeholder="name">
         <br>
-        <input type="number" name="sweetness" id="text" placeholder="sweetness">
+        <input type="number" required name="sweetness" id="text" placeholder="sweetness">
         <br>
-        <input type="text" name="kleur" id="text" placeholder="kleur">
+        <input type="text" required name="kleur" id="text" placeholder="kleur">
         <br>
         </div>
         <button type="submit" name="submit"> add </button>
     </form>
+   
     
     <form method="POST">
         <button type="submit" name="show">Toon tabel</button>
     </form>
 
 </body>
-
 </html>
 <?php
 include 'includes/showlist.php';
