@@ -1,17 +1,17 @@
 <?php
-include("msqlconect.php");
-if (isset($_POST['delete'])) {
-    $delete_fruit = $_POST['delete_fruit'];
 
-    $sql = "DELETE FROM fruit2 WHERE id = '$delete_fruit'";
+if (isset($_POST['delete'])) {
+
+    $id = $_POST['delete_fruit'];
+
+    $sql = "DELETE FROM fruit2 WHERE id = $id";
 
     if ($conn->query($sql)) {
         echo "Fruit verwijderd!";
     } else {
-        echo "Fout: " . $conn->error;
+        echo "Fout bij verwijderen: " . $conn->error;
     }
 }
-
 
 ?>
 
