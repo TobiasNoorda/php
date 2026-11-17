@@ -1,4 +1,5 @@
 <?php
+include "includes/delete.php";
 require_once __DIR__ . '/includes/msqlconect.php';
 require_once __DIR__ . '/includes/msqlverander.php';
 ?>
@@ -29,6 +30,12 @@ require_once __DIR__ . '/includes/msqlverander.php';
     <form method="POST">
         <button type="submit" name="show">Toon tabel</button>
     </form>
+     <form method="POST">
+        <button type="submit" name="delete">delete</button>
+                <br>
+        <input type="number" name="delete_fruit" id="text" placeholder="id van fruit die je wilt verwijderen">
+    </form>
+
 
 </body>
 </html>
