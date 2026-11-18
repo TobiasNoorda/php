@@ -11,7 +11,7 @@ if (isset($_POST['show'])) {
     echo " sweetness: " . $row['sweetness'] . " / ";
     echo " kleur: " . $row['kleur'] ;
     echo " <a href='includes/single_fruit.php?id=" . $row['id'] . "'>Bekijk fruit</a>";
-     echo " <a href='includes/verander_fruit.php?id=" . $row['id'] . "'>verander fruit</a>";
+    echo " <a href='includes/verander_fruit.php?id=" . $row['id'] . "'>verander fruit</a>";
     echo "<br> </div>";
     echo '----------------------------------------------------';
 

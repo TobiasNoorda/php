@@ -12,8 +12,8 @@ if (isset($_GET['id'])) {
         echo "Naam: " . $row['naam'] . "<br>";
         echo "Sweetness: " . $row['sweetness'] . "<br>";
         echo "Kleur: " . $row['kleur'] . "<br>";
-        echo "<br><br><br>";
-        
+        echo " <a href='../a_op1.php'>Terug</a>";
+
 
     }
 }
