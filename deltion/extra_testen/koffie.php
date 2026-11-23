@@ -1,10 +1,8 @@
 <?php
 $conn = mysqli_connect("localhost", "root", "", "koffie");
-
 if (!$conn) {
     die("Kan geen verbinding maken met MySQL: " . mysqli_connect_error());
 }
-
 if (isset($_SERVER["REQUEST_METHOD"])
     && $_SERVER["REQUEST_METHOD"] === "POST") {
     $naam = trim($_POST["naam"] ?? "");
@@ -40,7 +38,6 @@ $resultaten = mysqli_query(
     $conn, "SELECT naam, kopjes FROM resultaten ORDER BY id DESC LIMIT 5"
 );
 ?>
-
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -54,7 +51,6 @@ $resultaten = mysqli_query(
     <form method="POST">
         <label for="naam">Naam:</label>
         <input type="text" id="naam" name="naam" required>
-
         <label for="kopjes">Aantal kopjes:</label>
         <input type="number" id="kopjes" name="kopjes" min="0" required>
 
