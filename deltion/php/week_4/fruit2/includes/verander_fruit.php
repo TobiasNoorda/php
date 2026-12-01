@@ -21,15 +21,13 @@ if (isset($_POST['delete'])) {
         $stmt->bind_param("i", $id);
 
         if ($stmt->execute()) {
-            $message = "Fruit verwijderd!";
+            $message = "Fruit verwijderd";
             $row = null;
         } else {
             $message = "Fout bij verwijderen: " . htmlspecialchars($stmt->error);
         }
         $stmt->close();
-    } else {
-        $message = "Ongeldig fruit-ID.";
-    }
+    } 
 }
 
 if (isset($_POST['verander'])) {

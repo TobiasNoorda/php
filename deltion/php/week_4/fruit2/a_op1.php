@@ -1,13 +1,9 @@
 <?php
-
 require_once __DIR__ . '/includes/msqlconect.php';
 require_once __DIR__ . '/includes/msqlverander.php';
-
 ?>
-
 <!DOCTYPE html>
 <html lang="nl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,7 +23,6 @@ require_once __DIR__ . '/includes/msqlverander.php';
             <button type="submit" name="submit">add</button>
         </form>
     </div>
-
 
     <form method="POST" action="">
         <button type="submit" name="show">Toon tabel</button>
