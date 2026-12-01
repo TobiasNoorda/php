@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/norm.css">
+       
+</head >
+
+<body>
+    <h3>hoe oud ben je?</h3>
+    <br>
+    <input id="age" type="number" required>
+    <h3>hoeveel punten heb je?</h3>
+    <br>
+    <input id="points" type="number" required>
+    <button onclick="bereken()"> bereken </button>
+    <div id="result"></div>
+<script>
+    function bereken(){
+        let leeftijd = Number(document.getElementById("age").value);
+        let punten = Number(document.getElementById("points").value);
+        if (leeftijd >= 15 && punten >= 50) {
+            document.getElementById("result").innerHTML = "Je hebt vip";
+        } else {
+            document.getElementById("result").innerHTML = "Je hebt geen vip";
+        }
+
+
+
+    }
+
+
+
+
+</script>
+</body>
+
+</html>

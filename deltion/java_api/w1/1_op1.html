@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/norm.css">
+</head>
+
+<body>
+    
+        <input id="nummer1" type="number" required>
+        <button onclick="bereken()"> bereken </button>
+ 
+
+    <div id="result"></div>
+    <script>
+        function bereken() {
+            let nummer = Number(document.getElementById("nummer1").value);
+            let getal = nummer * 9 ;
+            document.getElementById("result").innerHTML =
+                "Ticketprijs: €" + getal;
+
+
+        }
+
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>

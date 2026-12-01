@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link rel="stylesheet" href="../css/norm.css">
+</head>
+
+<body>
+    <h3>aantal rondes</h3>
+    <input id="startgetal" type="number" required maxlength="3" min="0" max="20">
+    <button onclick="bereken()"> bereken </button>
+    <div id="result"></div>
+  <script>
+    function bereken() {
+        let startgetal = Number(document.getElementById("startgetal").value);
+        let result = "";
+
+        for (let i = startgetal; i > 0; i--) {
+            if(i % 2 === 0) {
+               result += "<div id='even'>" + "aantal rondes " + i + " (even)<br> " + "</div>";
+            } else {
+                result += "<div id='oneven'>" + "aantal rondes " + i + " (oneven)<br> " + "</div>";
+            }
+
+        }
+
+        document.getElementById("result").innerHTML = result;
+    }
+</script>
+</body>
+
+</html>

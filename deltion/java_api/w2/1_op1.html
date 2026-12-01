@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/norm.css">
+</head>
+
+<body>
+    <h2>Gameslijst</h2>
+    <div class="card">
+        <label>Naam <input id="invoer" value="Mario"></label>
+        <button id="actie" onclick="doe()">Uitvoeren</button>
+        <div id="resultaat"></div>
+    </div>
+    <script>
+        let games = ['FIFA', 'Minecraft'];
+        function doe() {
+            games.push(document.getElementById('invoer').value);
+            games[0] = 'Rocket League';
+            games.pop();
+            document.getElementById('resultaat').textContent = games.join(', ') + ' (' + games.length + ')';
+        }
+    </script>
+</body>
+
+</html>

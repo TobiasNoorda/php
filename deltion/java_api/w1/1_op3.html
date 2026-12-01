@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/norm.css">
+</head>
+
+<body>
+            <h2>aantal games</h2> <br>
+        <input id="nummer1" type="number" required>
+        <h2>prijs per games</h2><br>
+        <input id="nummer2" type="number" required>
+        <br>
+        <button onclick="bereken()"> bereken </button>
+ 
+
+    <div id="result"></div>
+    <script>
+        function bereken() {
+            let aantal =Number(document.getElementById("nummer1").value);
+            let prijs = Number(document.getElementById("nummer2").value);
+            let totaal = aantal * prijs;
+            totaal.toFixed(2);
+            let niewe_totaal = totaal.toFixed(2);
+            document.getElementById("result").innerHTML =
+                "Aantal: " + aantal + "<br>Prijs: €" + prijs + "<br>Totaal: €" + niewe_totaal;
+        }
+
+
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>
