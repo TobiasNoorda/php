@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+
+        input:focus {
+  background-color: rgb(76, 76, 71);
+}
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <h2>Registratie</h2>
+    <div class="card">
+        <form id="formulier">
+            <label>Naam
+                <input id="invoer" value="Bo"></label>
+            <button id="actie">Controleer</button>
+        </form>
+        <div id="resultaat">
+
+        </div>
+    </div>
+    <script>
+        document.getElementById('formulier').addEventListener('submit', function (event) {
+            event.preventDefault();
+            let naam = document.getElementById('invoer').value;
+            let tekst = 'Geldig';
+            if (naam.length < 5) {
+                tekst = 'Minimaal 5 tekens nodig';
+            }
+            document.getElementById('resultaat').textContent = tekst;
+        });
+    </script>
+</body>
+
+</html>

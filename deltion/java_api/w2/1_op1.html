@@ -15,14 +15,23 @@
         <button id="actie" onclick="doe()">Uitvoeren</button>
         <div id="resultaat"></div>
     </div>
+
     <script>
-        let games = ['FIFA', 'Minecraft'];
+
+        let games = ['Rocket League', 'Minecraft'];
+
         function doe() {
-            games.push(document.getElementById('invoer').value);
-            games[0] = 'Rocket League';
-            games.pop();
-            document.getElementById('resultaat').textContent = games.join(', ') + ' (' + games.length + ')';
+            let niew = document.getElementById('invoer').value;
+            let test = games.includes(niew);
+
+            if (test == false) {
+                games.push(niew);
+            }
+
+            document.getElementById('resultaat').textContent =
+                games.join(', ') + ' (' + games.length + ')';
         }
+
     </script>
 </body>
 

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+</body>
+
+</html>
+<h2>Gamebericht</h2>
+<div class="card">
+    <label>Bericht
+        <input id="invoer" value="Level gehaald!"></label>
+    <button id="actie" onclick="doe()">Open venster</button>
+    <div id="resultaat" style="display:none;border:2px solid #345;padding:12px;background:white">
+        <p id="bericht"></p><button onclick="sluit()">Sluiten</button>
+    </div>
+</div>
+<script>
+    function doe() {
+        if (document.getElementById('invoer').value == "") {
+             let tekst = "Je hebt geen bericht ingevoerd!";
+            document.getElementById('bericht').textContent = tekst;
+            document.getElementById('resultaat').style.display = 'block';
+            return;
+        }
+        else {
+            let tekst = document.getElementById('invoer').value;
+            document.getElementById('bericht').textContent = tekst;
+            document.getElementById('resultaat').style.display = 'block';
+        }
+
+    }
+    function sluit() {
+        document.getElementById('resultaat').style.display = 'none';
+    }
+</script>
