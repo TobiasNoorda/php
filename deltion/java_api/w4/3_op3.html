@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+<h2>Biercatalogus</h2>
+    <div class="card">
+        <button id="actie" onclick="doe()">Uitvoeren</button><pre id="resultaat"></pre>
+    </div>
+    <script>
+        async function doe() {
+            let uit = document.getElementById('resultaat');
+            uit.textContent = 'Laden...';
+            try {
+                let response = await fetch('../api/bier.json');
+                if (!response.ok) { throw new Error('HTTP ' + response.status); }
+                let data = await response.json();
+                let tekst = '';
+                data.forEach(function(item) { tekst += item.naam + '\n'; });
+                uit.textContent = tekst;
+            } catch (fout) {
+                uit.textContent = 'Ophalen mislukt: ' + fout.message;
+            }
+        }
+    </script>

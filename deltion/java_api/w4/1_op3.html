@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>Request simuleren</h2>
+    <div class="card">
+        <label>Endpoint
+            <input id="invoer" value="/api/bieren"></label>
+        <button id="actie" onclick="doe()">Uitvoeren</button>
+        <p>The number of gegevens are:</p>
+        <p id="demo"></p>
+        <div id="resultaat"></div>
+    </div>
+    <script>
+
+        let gegevens = [{
+            "naam": "Bo"
+            , "score": 8
+        },
+        {
+            "naam": "Tobias",
+            "score": 9
+        },
+        {
+            "naam": "Joris",
+            "score": 7
+        }];
+        function doe() {
+            let endpoint = document.getElementById('invoer').value;
+            let status;
+            if (endpoint == "/api/bieren") {
+                let status = 200;
+                let antwoord = { endpoint: endpoint, status: status };
+                document.getElementById('resultaat').textContent = JSON.stringify(antwoord);
+            }
+            else if (endpoint == "/api/fout")
+            {
+                let status = 500;
+                let antwoord = { endpoint: endpoint, status: status };
+                document.getElementById('resultaat').textContent = JSON.stringify(antwoord);
+            }
+            else {
+                let status = 404;
+                let antwoord = { endpoint: endpoint, status: status };
+                document.getElementById('resultaat').textContent = JSON.stringify(antwoord);
+            }
+            
+document.getElementById("demo").innerHTML = gegevens.length;
+
+
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+     
+    </style>
+</head>
+<body>
+        <div style="width: 500px; height: 300px; border: 1px solid black;">
+        <button id="actie" onclick="doe()">Uitvoeren</button>
+        
+    </div>
+    <p id="test"></p>
+    <script>
+        function doe(){
+            const maxX = 480;
+            const maxY = 260;
+            let button = document.getElementById('actie');
+            let niewnoord = Math.floor(Math.random() * (maxX + 1));
+            let niewwest = Math.floor(Math.random() * (maxY + 1));
+            button.style.position = "absolute";
+            button.style.left = niewnoord + "px";
+            button.style.top = niewwest + "px   ";
+            document.getElementById("test").innerHTML = "Nieuwe positie: " + niewnoord + ", " + niewwest;
+        }
+    </script>
+</body>
+</html>
