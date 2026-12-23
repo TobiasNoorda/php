@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>Zoeken op naam</h2>
+    <div class="card">
+        <label>Zoekterm
+            <input id="invoer" value="v">
+        </label>
+        <button id="actie" onclick="doe()">Uitvoeren</button>
+        <div id="resultaat"></div>
+    </div>
+    <script>
+        async function doe() {
+            let uit = document.getElementById('resultaat');
+            uit.textContent = 'Laden...';
+            try {
+                let response = await fetch('../api/bier.json');
+                if (!response.ok) { throw new Error('HTTP ' + response.status); }
+                let data = await response.json();
+                let zoek = document.getElementById('invoer').value;
+                let selectie = data.sort(function(a, b){return b - a});
+                uit.innerHTML = selectie.map(function (item) 
+                { return item.name + ' - ' + item.type + '<br>'; }).join('') || 'Geen resultaten';
+            } catch (fout) {
+                uit.innerHTML = 'Ophalen mislukt: ' + fout.message;
+            }
+        }
+    </script>
+</body>
+
+</html>
