@@ -100,8 +100,26 @@ def bounce(paddle):
     ball.dy = speed * math.sin(angle)
 
     # Increase speed by 10%
-    ball.dx *= 1.1
-    ball.dy *= 1.1
+    if speed < 7:
+        ball.dx *= 1.1
+        ball.dy *= 1.1
+        print( ball.dx, ball.dy,speed)
+    else:   
+        ball.dx *= 1.05
+        ball.dy *= 1.05
+        print( ball.dx, ball.dy,speed)
+    if speed < 4:
+        color = "white"
+    elif speed < 6:
+        color = "yellow"
+    elif speed < 8.5:
+        color = "orange"
+    elif speed < 9.5:
+        color = "red"
+    else:
+        color = "purple"
+        
+    ball.color(color)
 
 
 # Game timing
@@ -136,6 +154,7 @@ def game_loop():
         ball.goto(0, 0)
         ball.dx = -2
         ball.dy = -2
+        ball.color("white")
 
     # Left score
     elif ball.xcor() < -390:
@@ -144,6 +163,7 @@ def game_loop():
         ball.goto(0, 0)
         ball.dx = 2
         ball.dy = -2
+        ball.color("white")
 
     # Right paddle collision
     if (ball.dx > 0 and
@@ -162,9 +182,10 @@ def game_loop():
         bounce(left)
 
     # Update screen
+    
     win.update()
     win.ontimer(game_loop, 16)
-
+    
 
 # Start game
 game_loop()
